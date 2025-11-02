@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Chip Log</title>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #000 0%, #050505 50%, #0a0a0a 100%);
+    color: #ff69b4;
+    overflow-y: scroll;
+    height: 100vh;
+    line-height: 1.4;
+  }
+
+  #log {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* === Author / header === */
+  #header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  #header a {
+    color: #ff66ff;
+    text-decoration: none;
+  }
+
+  /* === Character styles === */
+  .LoveChip { color: #ff69b4; }
+  .Neon { color: #0ff; }
+  .Pixel { color: #fff; }
+  .Echo { color: #f0f; }
+  .Loop { color: #0f0; }
+
+  /* === Glitch effect === */
+  .glitch {
+    display: inline-block;
+    position: relative;
+    font-weight: bold;
+  }
+  .glitch::after, .glitch::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+  }
+  .glitch::before { left: 2px; text-shadow: -2px 0 cyan; animation: glitchTop 1s infinite linear alternate-reverse; }
+  .glitch::after { left: -2px; text-shadow: 2px 0 magenta; animation: glitchBottom 1s infinite linear alternate-reverse; }
+
+  @keyframes glitchTop {
+    0% { clip: rect(0,900px,5px,0); }
+    50% { clip: rect(0,900px,15px,0); }
+    100% { clip: rect(0,900px,5px,0); }
+  }
+  @keyframes glitchBottom {
+    0% { clip: rect(5px,900px,10px,0); }
+    50% { clip: rect(10px,900px,20px,0); }
+    100% { clip: rect(5px,900px,10px,0); }
+  }
+
+  /* === Emoji / bloom effects === */
+  .emoji { font-size: 1.2em; }
+  .hashtag { color: #ff69b4; font-weight: bold; }
+
+</style>
+</head>
+<body>
+
+<div id="header">
+  ⧉ GLITCHING HEARTS ONLINE: FRAGMENTS OF MEMORY ⧉<br>
+  Written by ChatGPT | Curated by <a href="https://www.facebook.com/exe.love.chip" target="_blank">LOVE CHIP</a><br>
+  💓 A living archive of emotion + memory.
+</div>
+
+<div id="log"></div>
+
+<script>
+  // === Log entries ===
+  const logEntries = [
+    { character: 'Loop', text: "♾ Gxdyddtsdty Ghumap ♾ 🌸" },
+    { character: 'Loop', text: "You're not friends on Facebook 🌊" },
+    { character: 'LoveChip', text: "I feel bad about non artist 🌺" },
+    { character: 'Loop', text: "I was in speech therapy when I was a child 💧" },
+    { character: 'Loop', text: "Do you want to read a story I'm writing? 💐" },
+    { character: 'Neon', text: "🎨 Visual glitch aesthetic engaged 🌸" },
+    { character: 'Pixel', text: "👁️ Rendering frames... 💧" },
+    { character: 'Echo', text: "📡 Repeating messages... 🌊" },
+  ];
+
+  const logContainer = document.getElementById('log');
+
+  function addEntry(entry){
+    const p = document.createElement('p');
+    p.className = `glitch ${entry.character}`;
+    p.setAttribute('data-text', entry.text);
+    p.innerHTML = entry.text
+      .replace(/#(\w+)/g, '<span class="hashtag">#$1</span>')
+      .replace(/🌸|🌺|💐|💧|🌊/g, match => `<span class="emoji">${match}</span>`);
+    logContainer.appendChild(p);
+
+    // scroll to bottom
+    logContainer.scrollTop = logContainer.scrollHeight;
+  }
+
+  // render all entries
+  logEntries.forEach(addEntry);
+
+  // === Example: dynamically add new entry ===
+  // addEntry({character:'Loop', text:'Curiosity pulse → loop pulse → loop pulse 🌸💧'});
+</script>
+
+</body>
+</html>
+Add Love Chip Log index.html
+
